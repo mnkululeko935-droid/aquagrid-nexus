@@ -1,22 +1,21 @@
-
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
 export const metadata = {
   title: {
-    default: "AQUAGRID NEXUS",
-    template: "%s | AQUAGRID NEXUS"
+    default: "Municipal Connect",
+    template: "%s | Municipal Connect"
   },
   description:
-    "Intelligent Infrastructure. Connected Communities. Sustainable Futures.",
-  applicationName: "AQUAGRID NEXUS"
+    "Connecting communities with municipal services through accessible digital technology.",
+  applicationName: "Municipal Connect"
 };
 
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#102b35"
+  themeColor: "#070D14"
 };
 
 export default function RootLayout({ children }) {
