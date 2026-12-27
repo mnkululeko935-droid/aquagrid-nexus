@@ -1,78 +1,73 @@
-
 import Link from "next/link";
 
 export default function SiteFooter() {
   return (
     <footer className="footer">
       <div className="container">
-        <div
-          className="grid grid-3"
-          style={{ paddingBottom: 35 }}
-        >
+        <div className="grid grid-3">
           <div>
-            <h3 style={{ color: "white" }}>
-              AQUAGRID NEXUS
-            </h3>
+            <h2>Municipal Connect</h2>
 
-            <p style={{ marginTop: 12 }}>
-              Intelligent Infrastructure.
-              Connected Communities.
-              Sustainable Futures.
+            <p>
+              Connecting communities with municipal
+              services through accessible digital
+              technology.
             </p>
           </div>
 
           <div>
-            <h3 style={{ color: "white" }}>
-              Platform
-            </h3>
+            <h3>Platform</h3>
 
-            <div style={{ display: "grid", gap: 9, marginTop: 14 }}>
-              <Link href="/status">Service Status</Link>
-              <Link href="/map">GIS Mapping</Link>
-              <Link href="/report">Report an Incident</Link>
-              <Link href="/analytics">Analytics</Link>
-            </div>
+            <p>
+              <Link href="/about">About us</Link>
+            </p>
+
+            <p>
+              <Link href="/status">Service information</Link>
+            </p>
+
+            <p>
+              <Link href="/map">Municipal map</Link>
+            </p>
+
+            <p>
+              <Link href="/report">Report an issue</Link>
+            </p>
           </div>
 
           <div>
-            <h3 style={{ color: "white" }}>
-              Information
-            </h3>
+            <h3>Information</h3>
 
-            <div style={{ display: "grid", gap: 9, marginTop: 14 }}>
-              <Link href="/about">About AquaGrid</Link>
+            <p>
               <Link href="/contact">Contact</Link>
-              <Link href="/login">Portal Login</Link>
-              <Link href="/register">Registration</Link>
-            </div>
+            </p>
+
+            <p>
+              <Link href="/login">Portal login</Link>
+            </p>
+
+            <p>
+              <Link href="/register">Create account</Link>
+            </p>
           </div>
         </div>
 
         <div
           style={{
-            borderTop: "1px solid rgba(255,255,255,0.15)",
-            paddingTop: 22,
-            display: "flex",
-            justifyContent: "space-between",
-            gap: 15,
-            flexWrap: "wrap"
+            borderTop: "1px solid #594736",
+            marginTop: 35,
+            paddingTop: 22
           }}
         >
           <p>
-            © {new Date().getFullYear()} AQUAGRID NEXUS.
+            © {new Date().getFullYear()} Municipal Connect.
             All rights reserved.
           </p>
 
-          <p>
-            Developed by N.S. Mahlangu
+          <p style={{ fontSize: 12 }}>
+            Digital municipal services demonstration platform.
           </p>
         </div>
-
-        <p style={{ fontSize: 12, marginTop: 14 }}>
-          Demonstration prototype. Service information and
-          incident records are illustrative sample data,
-          not verified live municipal information.
-        </p>
       </div>
     </footer>
   );
