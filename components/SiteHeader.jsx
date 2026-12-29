@@ -18,103 +18,50 @@ export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header
-      style={{
-        background: "white",
-        borderBottom: "1px solid var(--border)",
-        position: "sticky",
-        top: 0,
-        zIndex: 100
-      }}
-    >
-      <div
-        className="container"
-        style={{
-          minHeight: 76,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 20
-        }}
-      >
+    <header className="site-header">
+      <div className="container site-header-inner">
+
         <Link
           href="/"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 12
-          }}
+          className="site-brand"
           onClick={() => setMenuOpen(false)}
         >
-          <span
-            style={{
-              background: "var(--navy)",
-              color: "white",
-              width: 43,
-              height: 43,
-              display: "grid",
-              placeItems: "center",
-              borderRadius: 10,
-              fontWeight: 800,
-              fontSize: 19
-            }}
-          >
-            AN
-          </span>
+          <span className="site-brand-mark">MC</span>
 
           <span>
-            <strong
-              style={{
-                display: "block",
-                color: "var(--navy)",
-                letterSpacing: 0.5
-              }}
-            >
-              AQUAGRID NEXUS
-            </strong>
-            <small style={{ color: "var(--muted)" }}>
-              Intelligent Infrastructure
-            </small>
+            <strong>MUNICIPAL CONNECT</strong>
+            <small>Connecting Communities</small>
           </span>
         </Link>
 
         <button
-          className="btn btn-secondary"
+          className="mobile-menu-button"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-expanded={menuOpen}
           aria-label="Toggle navigation"
-          style={{ display: "none" }}
         >
-          Menu
+          {menuOpen ? "Close" : "Menu"}
         </button>
 
-        <nav
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 18,
-            flexWrap: "wrap"
-          }}
-          className="desktop-navigation"
-        >
+        <nav className={`desktop-navigation ${menuOpen ? "mobile-open" : ""}`}>
           {navigation.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              style={{
-                fontSize: 13,
-                fontWeight: 600,
-                color: "var(--text)"
-              }}
+              onClick={() => setMenuOpen(false)}
             >
               {item.label}
             </Link>
           ))}
+          <Link
+            href="/login"
+            className="button button-primary"
+            onClick={() => setMenuOpen(false)}
+          >
+            Portal Login
+          </Link>
         </nav>
 
-        <Link href="/login" className="btn btn-primary">
-          Portal Login
-        </Link>
       </div>
     </header>
   );
